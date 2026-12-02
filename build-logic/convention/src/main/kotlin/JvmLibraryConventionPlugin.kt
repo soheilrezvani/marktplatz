@@ -15,6 +15,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                 targetCompatibility = JAVA_VERSION
             }
             configureKotlinJvmTarget()
+            configureDetekt()
+            configureKover()
 
             dependencies {
                 libs.bundleList("testing").forEach { add("testImplementation", it) }

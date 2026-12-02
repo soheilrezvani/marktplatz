@@ -4,4 +4,43 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.kover)
+}
+spotless {
+    kotlin {
+        target("**/*.kt")
+        targetExclude("**/build/**")
+        ktlint(libs.versions.ktlint.get())
+    }
+    kotlinGradle {
+        target("**/*.kts")
+        targetExclude("**/build/**")
+        ktlint(libs.versions.ktlint.get())
+    }
+}
+
+dependencies {
+    kover(projects.app)
+    kover(projects.core.model)
+    kover(projects.core.domain)
+    kover(projects.core.data)
+    kover(projects.core.network)
+    kover(projects.core.database)
+    kover(projects.core.designsystem)
+    kover(projects.core.ui)
+    kover(projects.feature.productlist)
+    kover(projects.feature.productdetail)
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                classes("*.BuildConfig", "*ComposableSingletons*", "*_Impl*")
+                annotatedBy("androidx.compose.ui.tooling.preview.Preview")
+            }
+        }
+    }
 }

@@ -11,14 +11,11 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 internal val Project.libs: VersionCatalog
     get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
-internal fun VersionCatalog.versionInt(alias: String): Int =
-    findVersion(alias).get().requiredVersion.toInt()
+internal fun VersionCatalog.versionInt(alias: String): Int = findVersion(alias).get().requiredVersion.toInt()
 
-internal fun VersionCatalog.versionString(alias: String): String =
-    findVersion(alias).get().requiredVersion
+internal fun VersionCatalog.versionString(alias: String): String = findVersion(alias).get().requiredVersion
 
-internal fun VersionCatalog.library(alias: String) =
-    findLibrary(alias).get()
+internal fun VersionCatalog.library(alias: String) = findLibrary(alias).get()
 
 internal fun VersionCatalog.bundleList(alias: String): List<MinimalExternalModuleDependency> =
     findBundle(alias).get().get()

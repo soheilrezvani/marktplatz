@@ -21,6 +21,8 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 }
             }
             configureKotlinJvmTarget()
+            configureDetekt()
+            configureKover()
 
             dependencies {
                 libs.bundleList("testing").forEach { add("testImplementation", it) }

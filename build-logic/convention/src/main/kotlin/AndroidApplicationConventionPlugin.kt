@@ -21,6 +21,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 }
             }
             configureKotlinJvmTarget()
+            configureDetekt()
+            configureKover()
         }
     }
 }

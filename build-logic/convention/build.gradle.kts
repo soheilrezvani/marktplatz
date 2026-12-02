@@ -19,7 +19,7 @@ dependencies {
     compileOnly(libs.android.gradle.plugin)
     compileOnly(libs.kotlin.gradle.plugin)
     compileOnly(libs.compose.gradle.plugin)
-    // ksp + room plugins: add on day 4 when you build core:database
+    compileOnly(libs.detekt.gradle.plugin)
 }
 
 gradlePlugin {
