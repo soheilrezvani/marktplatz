@@ -1,4 +1,50 @@
 package io.github.soheilrezvani.marktplatz.core.testing.repository
 
-class FakeProductRepository {
+import androidx.paging.PagingData
+import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
+import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
+import io.github.soheilrezvani.marktplatz.core.domain.repository.ProductRepository
+import io.github.soheilrezvani.marktplatz.core.model.Product
+import io.github.soheilrezvani.marktplatz.core.model.ProductId
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+
+class FakeProductRepository : ProductRepository {
+
+    private val details = MutableStateFlow<Map<ProductId, Outcome<Product>>>(emptyMap())
+    private var pagedItems: List<Product> = emptyList()
+
+    var lastSearchedQuery: String? = null
+        private set
+
+    var pagedProductsCalls = 0
+        private set
+
+    fun setProduct(product: Product) {
+        details.update { it + (product.id to Outcome.Success(product)) }
+    }
+
+    fun setError(id: ProductId, error: AppError) {
+        details.update { it + (id to Outcome.Failure(error)) }
+    }
+
+    fun setPagedItems(items: List<Product>) {
+        pagedItems = items
+    }
+
+    override fun pagedProducts(): Flow<PagingData<Product>> {
+        pagedProductsCalls++
+        return flowOf(PagingData.from(pagedItems))
+    }
+
+    override fun search(query: String): Flow<PagingData<Product>> {
+        lastSearchedQuery = query
+        return flowOf(PagingData.from(pagedItems.filter { it.title.contains(query, ignoreCase = true) }))
+    }
+
+    override fun observeProduct(id: ProductId): Flow<Outcome<Product>> = details.map { it[id] }.filterNotNull()
 }
