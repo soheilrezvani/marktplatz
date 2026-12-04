@@ -1,7 +1,10 @@
 package io.github.soheilrezvani.marktplatz.core.model
 
 import kotlin.math.roundToLong
-
+/*
+Money has no format() function on purpose.
+How a price is displayed ("9,99 €" vs "$9.99") depends on the user's locale, so formatting belongs in the UI layer
+ */
 data class Money(val amountMinor: Long, val currencyCode: String = DEFAULT_CURRENCY) {
 
     init {
