@@ -1,13 +1,20 @@
+complexity:
+  LongParameterList:
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 7
+    ignoreDefaultParameters: true
+
 naming:
   FunctionNaming:
     ignoreAnnotated: ['Composable']
 
-complexity:
-  LongParameterList:
-    functionThreshold: 8
-    ignoreDefaultParameters: true
-
 style:
+  MaxLineLength:
+    maxLineLength: 120
   MagicNumber:
     ignorePropertyDeclaration: true
     ignoreAnnotated: ['Preview']
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/core/testing/**'
