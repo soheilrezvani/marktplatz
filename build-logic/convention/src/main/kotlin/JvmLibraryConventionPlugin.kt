@@ -9,6 +9,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
         with(target) {
             pluginManager.apply("java-library")
             pluginManager.apply("org.jetbrains.kotlin.jvm")
+            pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<JavaPluginExtension> {
                 sourceCompatibility = JAVA_VERSION

@@ -8,6 +8,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.library")
+            pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<LibraryExtension> {
                 compileSdk = libs.versionInt("compileSdk")
