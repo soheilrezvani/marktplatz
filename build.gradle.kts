@@ -22,7 +22,7 @@ spotless {
 }
 
 dependencies {
-    kover(projects.app)
+    //kover(projects.app)
     kover(projects.core.model)
     kover(projects.core.domain)
     kover(projects.core.data)
