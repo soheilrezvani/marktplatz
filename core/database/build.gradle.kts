@@ -7,6 +7,7 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.markplatz.core.database"
+    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 room3 {
@@ -15,6 +16,10 @@ room3 {
 
 dependencies {
     implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.paging)
+    implementation(libs.androidx.sqlite.framework)
+    api(libs.androidx.room.paging)
     ksp(libs.androidx.room.compiler)
+
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
