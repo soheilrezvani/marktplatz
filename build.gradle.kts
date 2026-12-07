@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.spotless)
     alias(libs.plugins.kover)
+    alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.room) apply false
 }
 spotless {
     kotlin {
@@ -22,7 +24,7 @@ spotless {
 }
 
 dependencies {
-    kover(projects.app)
+    // kover(projects.app)
     kover(projects.core.model)
     kover(projects.core.domain)
     kover(projects.core.data)

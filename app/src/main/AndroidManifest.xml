@@ -7,7 +7,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Marktplatz">
         <activity
-            android:name=".MainActivity"
+            android:name="io.soheilrezvani.marktplatz.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.Marktplatz">
             <intent-filter>
