@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                Surface { Text("Marktplatz")}
+                Surface { Text("Marktplatz") }
             }
         }
     }
