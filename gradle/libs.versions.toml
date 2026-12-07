@@ -15,6 +15,8 @@ composeBom = "2025.02.00"
 navigation3 = "1.0.1"
 paging = "3.3.6"
 room = "3.0.2"
+sqlite = "2.6.2"
+androidxTestCore = "1.7.0"
 
 # --- Kotlin libraries ---
 coroutines = "1.10.2"
@@ -75,6 +77,8 @@ androidx-paging-testing = { module = "androidx.paging:paging-testing", version.r
 androidx-room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
 androidx-room-paging = { module = "androidx.room3:room3-paging", version.ref = "room" }
+androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
 
 # --- Kotlin ---
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
