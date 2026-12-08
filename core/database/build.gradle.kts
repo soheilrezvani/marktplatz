@@ -15,7 +15,7 @@ room3 {
 }
 
 dependencies {
-    implementation(libs.androidx.room.runtime)
+    api(libs.androidx.room.runtime)
     implementation(libs.androidx.sqlite.framework)
     api(libs.androidx.room.paging)
     ksp(libs.androidx.room.compiler)
