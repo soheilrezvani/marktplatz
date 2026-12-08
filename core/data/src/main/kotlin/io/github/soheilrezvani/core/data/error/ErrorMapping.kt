@@ -22,6 +22,7 @@ internal fun Throwable.toAppError(): AppError = when (this) {
     else -> AppError.Unknown(this)
 }
 
+@Suppress("TooGenericExceptionCaught")
 internal suspend inline fun <T> outcomeOf(block: () -> T): Outcome<T> = try {
     Outcome.Success(block())
 } catch (e: CancellationException) {

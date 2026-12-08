@@ -7,12 +7,14 @@ import androidx.paging.RemoteMediator
 import androidx.room3.Transactor
 import androidx.room3.useWriterConnection
 import io.github.soheilrezvani.MarktplatzDatabase
+import io.github.soheilrezvani.core.data.error.outcomeOf
 import io.github.soheilrezvani.core.data.error.toAppError
 import io.github.soheilrezvani.core.data.mapper.toEntity
 import io.github.soheilrezvani.core.data.time.TimeProvider
 import io.github.soheilrezvani.entity.ProductEntity
 import io.github.soheilrezvani.entity.RemoteKeyEntity
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppException
+import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.network.ProductApi
 import io.ktor.utils.io.CancellationException
 
@@ -34,40 +36,41 @@ internal class ProductRemoteMediator(
     }
 
     override suspend fun load(loadType: LoadType, state: PagingState<Int, ProductEntity>): MediatorResult {
-        val skip = when (loadType) {
-            LoadType.REFRESH -> 0
+        val skip = skipFor(loadType) ?: return MediatorResult.Success(endOfPaginationReached = true)
 
-            LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true)
-
-            LoadType.APPEND -> remoteKeyDao.get(LABEL)?.nextSkip
-                ?: return MediatorResult.Success(endOfPaginationReached = true)
+        return when (val outcome = outcomeOf { fetchAndStore(loadType, skip, state.config.pageSize) }) {
+            is Outcome.Success -> MediatorResult.Success(endOfPaginationReached = outcome.data)
+            is Outcome.Failure -> MediatorResult.Error(AppException(outcome.error))
         }
+    }
 
-        return try {
-            val page = api.getProducts(limit = state.config.pageSize, skip = skip)
-            val nextSkip = skip + page.products.size
-            val endReached = page.products.isEmpty() || nextSkip >= page.total
-            val now = time.nowMillis()
+    /** The offset to load, or null if there is nothing more to load in this direction. */
+    private suspend fun skipFor(loadType: LoadType): Int? = when (loadType) {
+        LoadType.REFRESH -> 0
+        LoadType.PREPEND -> null
+        LoadType.APPEND -> remoteKeyDao.get(LABEL)?.nextSkip
+    }
 
-            db.useWriterConnection { transactor ->
+    /** Loads one page and stores it. Returns true if the end of the list was reached. */
+    private suspend fun fetchAndStore(loadType: LoadType, skip: Int, pageSize: Int): Boolean {
+        val page = api.getProducts(limit = pageSize, skip = skip)
+        val nextSkip = skip + page.products.size
+        val endReached = page.products.isEmpty() || nextSkip >= page.total
+        val now = time.nowMillis()
 
-                transactor.withTransaction(Transactor.SQLiteTransactionType.IMMEDIATE) {
-                    if (loadType == LoadType.REFRESH) {
-                        productDao.clearAll()
-                        remoteKeyDao.delete(LABEL)
-                    }
-                    remoteKeyDao.upsert(RemoteKeyEntity(label = LABEL, nextSkip = if (endReached) null else nextSkip))
-                    productDao.upsertAll(
-                        page.products.mapIndexed { index, dto -> dto.toEntity(position = skip + index, now = now) }
-                    )
+        db.useWriterConnection { transactor ->
+            transactor.withTransaction(Transactor.SQLiteTransactionType.IMMEDIATE) {
+                if (loadType == LoadType.REFRESH) {
+                    productDao.clearAll()
+                    remoteKeyDao.delete(LABEL)
                 }
+                remoteKeyDao.upsert(RemoteKeyEntity(label = LABEL, nextSkip = if (endReached) null else nextSkip))
+                productDao.upsertAll(
+                    page.products.mapIndexed { index, dto -> dto.toEntity(position = skip + index, now = now) }
+                )
             }
-            MediatorResult.Success(endOfPaginationReached = endReached)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            MediatorResult.Error(AppException(e.toAppError()))
         }
+        return endReached
     }
 
     companion object {
