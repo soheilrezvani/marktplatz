@@ -26,25 +26,22 @@ import kotlinx.coroutines.flow.map
 internal class OfflineFirstProductRepository(
     private val api: ProductApi,
     private val db: MarktplatzDatabase,
-    private val time: TimeProvider,
+    private val time: TimeProvider
 ) : ProductRepository {
 
     private val productDao = db.productDao()
 
     @OptIn(ExperimentalPagingApi::class)
-    override fun pagedProducts(): Flow<PagingData<Product>> =
-        Pager(
-            config = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
-            remoteMediator = ProductRemoteMediator(api, db, time),
-            pagingSourceFactory = { productDao.pagingSource() }
-        ).flow.map { page -> page.map { it.toDomain() } }
+    override fun pagedProducts(): Flow<PagingData<Product>> = Pager(
+        config = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
+        remoteMediator = ProductRemoteMediator(api, db, time),
+        pagingSourceFactory = { productDao.pagingSource() }
+    ).flow.map { page -> page.map { it.toDomain() } }
 
-
-    override fun search(query: String): Flow<PagingData<Product>> =
-        Pager(
-            config = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
-            pagingSourceFactory = { SearchPagingSource(api, query) }
-        ).flow
+    override fun search(query: String): Flow<PagingData<Product>> = Pager(
+        config = PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false),
+        pagingSourceFactory = { SearchPagingSource(api, query) }
+    ).flow
 
     override fun observeProduct(id: ProductId): Flow<Outcome<Product>> = flow {
         if (productDao.getById(id.value) != null) {
@@ -53,7 +50,6 @@ internal class OfflineFirstProductRepository(
             emit(outcomeOf { api.getProduct(id.value).toEntity(position = -1, now = time.nowMillis()).toDomain() })
         }
     }
-
 
     private companion object {
         const val PAGE_SIZE = 20

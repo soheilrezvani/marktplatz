@@ -21,7 +21,7 @@ internal class ProductRemoteMediator(
     private val api: ProductApi,
     private val db: MarktplatzDatabase,
     private val time: TimeProvider,
-    private val cacheTimeoutMillis: Long = DEFAULT_CACHE_TIMEOUT_MILLIS,
+    private val cacheTimeoutMillis: Long = DEFAULT_CACHE_TIMEOUT_MILLIS
 ) : RemoteMediator<Int, ProductEntity>() {
 
     private val productDao = db.productDao()
@@ -33,14 +33,12 @@ internal class ProductRemoteMediator(
         return if (isFresh) InitializeAction.SKIP_INITIAL_REFRESH else InitializeAction.LAUNCH_INITIAL_REFRESH
     }
 
-
-    override suspend fun load(
-        loadType: LoadType,
-        state: PagingState<Int, ProductEntity>
-    ): MediatorResult {
+    override suspend fun load(loadType: LoadType, state: PagingState<Int, ProductEntity>): MediatorResult {
         val skip = when (loadType) {
             LoadType.REFRESH -> 0
+
             LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true)
+
             LoadType.APPEND -> remoteKeyDao.get(LABEL)?.nextSkip
                 ?: return MediatorResult.Success(endOfPaginationReached = true)
         }
@@ -60,7 +58,7 @@ internal class ProductRemoteMediator(
                     }
                     remoteKeyDao.upsert(RemoteKeyEntity(label = LABEL, nextSkip = if (endReached) null else nextSkip))
                     productDao.upsertAll(
-                        page.products.mapIndexed { index, dto -> dto.toEntity(position = skip + index, now = now) },
+                        page.products.mapIndexed { index, dto -> dto.toEntity(position = skip + index, now = now) }
                     )
                 }
             }
@@ -72,13 +70,8 @@ internal class ProductRemoteMediator(
         }
     }
 
-
     companion object {
         internal const val LABEL = "products"
         internal const val DEFAULT_CACHE_TIMEOUT_MILLIS = 60 * 60 * 1000L
     }
 }
-
-
-
-

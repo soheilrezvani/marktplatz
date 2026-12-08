@@ -18,10 +18,11 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-
+import org.robolectric.annotation.Config
 
 @OptIn(ExperimentalPagingApi::class)
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class ProductRemoteMediatorTest {
 
     private lateinit var db: MarktplatzDatabase
@@ -89,11 +90,10 @@ class ProductRemoteMediatorTest {
     fun `fresh cache skips the initial refresh, stale cache does not`() = runTest {
         assertThat(mediator.initialize()).isEqualTo(RemoteMediator.InitializeAction.LAUNCH_INITIAL_REFRESH)
 
-        mediator.load(LoadType.REFRESH,state)
+        mediator.load(LoadType.REFRESH, state)
         assertThat(mediator.initialize()).isEqualTo(RemoteMediator.InitializeAction.SKIP_INITIAL_REFRESH)
 
         time.now += 2 * 60 * 60 * 1000L // two hours later
         assertThat(mediator.initialize()).isEqualTo(RemoteMediator.InitializeAction.LAUNCH_INITIAL_REFRESH)
     }
-
 }

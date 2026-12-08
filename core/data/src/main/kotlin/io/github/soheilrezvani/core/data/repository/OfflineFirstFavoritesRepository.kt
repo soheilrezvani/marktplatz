@@ -11,15 +11,12 @@ import io.github.soheilrezvani.marktplatz.core.network.ProductApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-internal class OfflineFirstFavoritesRepository(
-    private val favoriteDao: FavoriteDao,
-    private val time: TimeProvider,
-) : FavoritesRepository {
+internal class OfflineFirstFavoritesRepository(private val favoriteDao: FavoriteDao, private val time: TimeProvider) :
+    FavoritesRepository {
     override fun observeFavoriteIds(): Flow<Set<ProductId>> =
         favoriteDao.observeIds().map { ids -> ids.map(::ProductId).toSet() }
 
-    override fun observeIsFavorite(id: ProductId): Flow<Boolean> =
-        favoriteDao.observeIsFavorite(id.value)
+    override fun observeIsFavorite(id: ProductId): Flow<Boolean> = favoriteDao.observeIsFavorite(id.value)
 
     override suspend fun toggle(id: ProductId): Outcome<Unit> = outcomeOf {
         if (favoriteDao.isFavorite(id.value)) {

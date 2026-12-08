@@ -17,8 +17,13 @@ import org.junit.Test
 class ErrorMappingTest {
 
     private suspend fun exceptionFor(status: HttpStatusCode): Throwable {
-        val client = HttpClient(MockEngine { respond(content = "", status = status) })
-        return requireNotNull(runCatching { client.get("https://example.com") }.exceptionOrNull())
+        val client = HttpClient(MockEngine { respond(content = "", status = status) }) {
+            expectSuccess = true
+        }
+        val result = runCatching { client.get("https://example.com") }
+        return requireNotNull(result.exceptionOrNull()) {
+            "Expected an exception for $status, but the request succeeded with ${result.getOrNull()?.status}"
+        }
     }
 
     @Test
@@ -32,12 +37,12 @@ class ErrorMappingTest {
     }
 
     @Test
-    fun `IOException maps to network`() = runTest{
+    fun `IOException maps to network`() = runTest {
         assertThat(IOException("offline").toAppError()).isEqualTo(AppError.Network)
     }
 
     @Test(expected = CancellationException::class)
-    fun `outcomeOf rethrows cancellation`() = runTest{
+    fun `outcomeOf rethrows cancellation`() = runTest {
         outcomeOf { throw CancellationException("cancelled") }
     }
 }

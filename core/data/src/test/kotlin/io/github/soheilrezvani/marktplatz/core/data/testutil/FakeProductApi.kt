@@ -16,10 +16,7 @@ internal class FakeProductApi(private val allProducts: List<ProductDto>) : Produ
     var failWith: Exception? = null
     val requestSkips = mutableListOf<Int>()
 
-    override suspend fun getProducts(
-        limit: Int,
-        skip: Int
-    ): ProductPageDto {
+    override suspend fun getProducts(limit: Int, skip: Int): ProductPageDto {
         failWith?.let { throw it }
         requestSkips += skip
         return ProductPageDto(allProducts.drop(skip).take(limit), total = allProducts.size, skip = skip, limit = limit)
@@ -30,11 +27,7 @@ internal class FakeProductApi(private val allProducts: List<ProductDto>) : Produ
         return allProducts.first { it.id == id }
     }
 
-    override suspend fun searchProducts(
-        query: String,
-        limit: Int,
-        skip: Int
-    ): ProductPageDto {
+    override suspend fun searchProducts(query: String, limit: Int, skip: Int): ProductPageDto {
         failWith?.let { throw it }
         val matches = allProducts.filter { it.title.contains(query, ignoreCase = true) }
         return ProductPageDto(matches.drop(skip).take(limit), total = matches.size, skip = skip, limit = limit)
@@ -46,8 +39,12 @@ internal class FakeTimeProvider(var now: Long = 0) : TimeProvider {
 }
 
 internal fun aProductDto(id: Int) = ProductDto(
-    id = id, title = "Product $id", description = "Description", category = "smartphones",
-    price = 9.99, thumbnail = "https://example.com/\$id.jpg",
+    id = id,
+    title = "Product $id",
+    description = "Description",
+    category = "smartphones",
+    price = 9.99,
+    thumbnail = "https://example.com/\$id.jpg"
 )
 
 internal fun inMemoryDatabase(): MarktplatzDatabase {
@@ -55,6 +52,4 @@ internal fun inMemoryDatabase(): MarktplatzDatabase {
     return Room.inMemoryDatabaseBuilder<MarktplatzDatabase>(context)
         .setDriver(AndroidSQLiteDriver())
         .build()
-
 }
-

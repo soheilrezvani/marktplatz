@@ -9,6 +9,8 @@ import io.github.soheilrezvani.core.data.repository.OfflineFirstProductRepositor
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.model.ProductId
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 import org.junit.After
@@ -16,8 +18,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 class OfflineFirstRepositoriesTest {
@@ -80,8 +80,5 @@ class OfflineFirstRepositoriesTest {
             repository.toggle(ProductId(1))
             assertThat(awaitItem()).isFalse()
         }
-
-
     }
-
 }
