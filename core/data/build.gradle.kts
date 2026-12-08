@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.markplatz.core.data"
+    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 dependencies {
@@ -13,4 +14,8 @@ dependencies {
     implementation(projects.core.database)
 
     testImplementation(projects.core.testing)
+    testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.sqlite.framework)
 }

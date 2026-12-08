@@ -16,6 +16,9 @@ interface ProductDao {
     @Query("SELECT * FROM products WHERE id = :id")
     fun observeById(id: Int): Flow<ProductEntity?>
 
+    @Query("SELECT * FROM products WHERE id = :id")
+    suspend fun getById(id: Int): ProductEntity?
+
     @Upsert
     suspend fun upsertAll(products: List<ProductEntity>)
 
