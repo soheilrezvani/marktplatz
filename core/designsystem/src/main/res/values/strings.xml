@@ -1,0 +1,6 @@
+<resources>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="rating_content_description">Rated %1$.1f out of 5</string>
+    <string name="price_discounted_content_description">Price %1$s, was %2$s</string>
+</resources>

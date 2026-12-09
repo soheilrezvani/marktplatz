@@ -11,11 +11,10 @@ indent_size = 4
 [*.{kt,kts}]
 max_line_length = 120
 ktlint_code_style = android_studio
+ktlint_function_naming_ignore_when_annotated_with = Composable
 
 [*.{yml,yaml,json,toml}]
 indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
-
-ktlint_function_naming_ignore_when_annotated_with = Composable
