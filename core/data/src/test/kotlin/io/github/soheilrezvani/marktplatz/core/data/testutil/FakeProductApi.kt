@@ -4,12 +4,11 @@ import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
-import io.github.soheilrezvani.MarktplatzDatabase
 import io.github.soheilrezvani.core.data.time.TimeProvider
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
 import io.github.soheilrezvani.marktplatz.core.network.ProductApi
 import io.github.soheilrezvani.marktplatz.core.network.model.ProductDto
 import io.github.soheilrezvani.marktplatz.core.network.model.ProductPageDto
-import org.junit.runner.manipulation.Ordering
 
 internal class FakeProductApi(private val allProducts: List<ProductDto>) : ProductApi {
 

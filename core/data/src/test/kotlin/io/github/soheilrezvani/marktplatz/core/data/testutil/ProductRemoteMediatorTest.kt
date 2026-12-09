@@ -6,10 +6,10 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import com.google.common.truth.Truth.assertThat
-import io.github.soheilrezvani.MarktplatzDatabase
 import io.github.soheilrezvani.core.data.error.toAppError
 import io.github.soheilrezvani.core.data.paging.ProductRemoteMediator
-import io.github.soheilrezvani.entity.ProductEntity
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
+import io.github.soheilrezvani.marktplatz.core.database.entity.ProductEntity
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException

@@ -6,17 +6,16 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
-import io.github.soheilrezvani.MarktplatzDatabase
-import io.github.soheilrezvani.dao.FavoriteDao
-import io.github.soheilrezvani.dao.ProductDao
-import io.github.soheilrezvani.entity.FavoritesEntity
-import io.github.soheilrezvani.entity.ProductEntity
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
+import io.github.soheilrezvani.marktplatz.core.database.dao.FavoriteDao
+import io.github.soheilrezvani.marktplatz.core.database.dao.ProductDao
+import io.github.soheilrezvani.marktplatz.core.database.entity.FavoritesEntity
+import io.github.soheilrezvani.marktplatz.core.database.entity.ProductEntity
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)

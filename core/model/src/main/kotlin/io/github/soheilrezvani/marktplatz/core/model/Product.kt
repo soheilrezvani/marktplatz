@@ -1,7 +1,5 @@
 package io.github.soheilrezvani.marktplatz.core.model
 
-import kotlin.math.roundToLong
-
 @JvmInline
 value class Rating(val value: Double) {
     init {

@@ -3,7 +3,6 @@ package io.github.soheilrezvani.core.data.paging
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import io.github.soheilrezvani.core.data.error.outcomeOf
-import io.github.soheilrezvani.core.data.error.toAppError
 import io.github.soheilrezvani.core.data.mapper.toDomain
 import io.github.soheilrezvani.core.data.mapper.toEntity
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppException
@@ -11,7 +10,6 @@ import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.model.Product
 import io.github.soheilrezvani.marktplatz.core.network.ProductApi
 import io.github.soheilrezvani.marktplatz.core.network.model.ProductPageDto
-import io.ktor.utils.io.CancellationException
 
 internal class SearchPagingSource(private val api: ProductApi, private val query: String) :
     PagingSource<Int, Product>() {

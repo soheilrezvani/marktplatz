@@ -1,0 +1,5 @@
+<resources>
+    <string name="product_list_title">Marktplatz</string>
+    <string name="product_list_empty">No products available.</string>
+    <string name="product_list_refresh_failed">Couldn\'t refresh. Showing saved products.</string>
+</resources>

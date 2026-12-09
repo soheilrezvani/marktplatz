@@ -1,6 +1,5 @@
 package io.github.soheilrezvani.marktplatz.core.data.mapper
 
-import com.google.auto.value.AutoValue
 import com.google.common.truth.Truth.assertThat
 import io.github.soheilrezvani.core.data.mapper.parseAvailability
 import io.github.soheilrezvani.core.data.mapper.toDomain

@@ -2,15 +2,13 @@ package io.github.soheilrezvani.marktplatz.core.data.testutil
 
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
-import io.github.soheilrezvani.MarktplatzDatabase
 import io.github.soheilrezvani.core.data.mapper.toEntity
 import io.github.soheilrezvani.core.data.repository.OfflineFirstFavoritesRepository
 import io.github.soheilrezvani.core.data.repository.OfflineFirstProductRepository
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.model.ProductId
-import kotlin.test.assertSame
-import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 import org.junit.After

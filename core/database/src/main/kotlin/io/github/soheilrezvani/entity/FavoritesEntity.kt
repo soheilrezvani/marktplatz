@@ -1,7 +1,0 @@
-package io.github.soheilrezvani.entity
-
-import androidx.room3.Entity
-import androidx.room3.PrimaryKey
-
-@Entity(tableName = "favorites")
-data class FavoritesEntity(@PrimaryKey val productId: Int, val addedAt: Long)

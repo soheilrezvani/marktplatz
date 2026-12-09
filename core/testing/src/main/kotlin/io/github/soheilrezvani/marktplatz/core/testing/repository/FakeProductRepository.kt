@@ -1,6 +1,9 @@
 package io.github.soheilrezvani.marktplatz.core.testing.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.testing.asPagingSourceFactory
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.domain.repository.ProductRepository
@@ -38,13 +41,18 @@ class FakeProductRepository : ProductRepository {
 
     override fun pagedProducts(): Flow<PagingData<Product>> {
         pagedProductsCalls++
-        return flowOf(PagingData.from(pagedItems))
+        return pagerOf(pagedItems)
     }
 
     override fun search(query: String): Flow<PagingData<Product>> {
         lastSearchedQuery = query
-        return flowOf(PagingData.from(pagedItems.filter { it.title.contains(query, ignoreCase = true) }))
+        return pagerOf(pagedItems.filter { it.title.contains(query, ignoreCase = true) })
     }
 
     override fun observeProduct(id: ProductId): Flow<Outcome<Product>> = details.map { it[id] }.filterNotNull()
+
+    private fun pagerOf(items: List<Product>): Flow<PagingData<Product>> = Pager(
+        config = PagingConfig(pageSize = 20),
+        pagingSourceFactory = items.asPagingSourceFactory()
+    ).flow
 }

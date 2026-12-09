@@ -4,10 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import io.github.soheilrezvani.core.designsystem.theme.MarktplatzTheme
+import io.github.soheilrezvani.marktplatz.designsystem.core.theme.MarktplatzTheme
+import io.soheilrezvani.marktplatz.navigation.MarktplatzNavHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MarktplatzTheme {
-                Surface { Text("Marktplatz") }
+                MarktplatzNavHost()
             }
         }
     }

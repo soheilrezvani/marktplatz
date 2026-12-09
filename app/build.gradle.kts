@@ -32,6 +32,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -40,6 +41,8 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.feature.productlist)
     implementation(projects.feature.productdetail)
+    implementation(projects.core.network)
+    implementation(projects.core.database)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
