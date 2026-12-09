@@ -6,3 +6,7 @@ plugins {
 android {
     namespace = "io.github.soheilrezvani.markplatz.core.designsystem"
 }
+dependencies {
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+}

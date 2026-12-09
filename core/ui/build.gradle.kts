@@ -6,3 +6,7 @@ plugins {
 android {
     namespace = "io.github.soheilrezvani.markplatz.core.ui"
 }
+dependencies {
+    api(projects.core.domain)
+    implementation(projects.core.designsystem)
+}

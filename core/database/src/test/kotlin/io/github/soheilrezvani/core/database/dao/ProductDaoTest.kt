@@ -62,7 +62,7 @@ class ProductDaoTest {
         val result = productDao.pagingSource().load(
             PagingSource.LoadParams.Refresh(key = null, loadSize = 10, placeholdersEnabled = false)
         )
-        result
+
         val ids = (result as PagingSource.LoadResult.Page).data.map { it.id }
         assertThat(ids).containsExactly(3, 5, 7).inOrder()
     }
