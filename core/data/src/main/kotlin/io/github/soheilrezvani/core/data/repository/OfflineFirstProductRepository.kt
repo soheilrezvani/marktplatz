@@ -5,13 +5,13 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import io.github.soheilrezvani.MarktplatzDatabase
 import io.github.soheilrezvani.core.data.error.outcomeOf
 import io.github.soheilrezvani.core.data.mapper.toDomain
 import io.github.soheilrezvani.core.data.mapper.toEntity
 import io.github.soheilrezvani.core.data.paging.ProductRemoteMediator
 import io.github.soheilrezvani.core.data.paging.SearchPagingSource
 import io.github.soheilrezvani.core.data.time.TimeProvider
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.domain.repository.ProductRepository
 import io.github.soheilrezvani.marktplatz.core.model.Product

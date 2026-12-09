@@ -6,17 +6,15 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room3.Transactor
 import androidx.room3.useWriterConnection
-import io.github.soheilrezvani.MarktplatzDatabase
 import io.github.soheilrezvani.core.data.error.outcomeOf
-import io.github.soheilrezvani.core.data.error.toAppError
 import io.github.soheilrezvani.core.data.mapper.toEntity
 import io.github.soheilrezvani.core.data.time.TimeProvider
-import io.github.soheilrezvani.entity.ProductEntity
-import io.github.soheilrezvani.entity.RemoteKeyEntity
+import io.github.soheilrezvani.marktplatz.core.database.MarktplatzDatabase
+import io.github.soheilrezvani.marktplatz.core.database.entity.ProductEntity
+import io.github.soheilrezvani.marktplatz.core.database.entity.RemoteKeyEntity
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppException
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.network.ProductApi
-import io.ktor.utils.io.CancellationException
 
 @OptIn(ExperimentalPagingApi::class)
 internal class ProductRemoteMediator(

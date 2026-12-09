@@ -2,12 +2,11 @@ package io.github.soheilrezvani.core.data.repository
 
 import io.github.soheilrezvani.core.data.error.outcomeOf
 import io.github.soheilrezvani.core.data.time.TimeProvider
-import io.github.soheilrezvani.dao.FavoriteDao
-import io.github.soheilrezvani.entity.FavoritesEntity
+import io.github.soheilrezvani.marktplatz.core.database.dao.FavoriteDao
+import io.github.soheilrezvani.marktplatz.core.database.entity.FavoritesEntity
 import io.github.soheilrezvani.marktplatz.core.domain.error.Outcome
 import io.github.soheilrezvani.marktplatz.core.domain.repository.FavoritesRepository
 import io.github.soheilrezvani.marktplatz.core.model.ProductId
-import io.github.soheilrezvani.marktplatz.core.network.ProductApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

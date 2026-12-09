@@ -1,6 +1,6 @@
 package io.github.soheilrezvani.core.data.mapper
 
-import io.github.soheilrezvani.entity.ProductEntity
+import io.github.soheilrezvani.marktplatz.core.database.entity.ProductEntity
 import io.github.soheilrezvani.marktplatz.core.model.Availability
 import io.github.soheilrezvani.marktplatz.core.model.Discount
 import io.github.soheilrezvani.marktplatz.core.model.Money
