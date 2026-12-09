@@ -21,16 +21,6 @@ import io.github.soheilrezvani.core.designsystem.theme.MarktplatzTheme
 import io.github.soheilrezvani.core.designsystem.theme.MarktplatzTypography
 import io.github.soheilrezvani.core.designsystem.theme.spacing
 
-@Immutable
-data class ProductCardModel(
-    val title: String,
-    val imageUrl: String,
-    val price: String,
-    val originalPrice: String?,
-    val rating: Float,
-    val isFavorite: Boolean
-)
-
 @Composable
 fun ProductCard(
     model: ProductCardModel,
