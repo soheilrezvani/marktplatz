@@ -21,9 +21,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,7 +42,9 @@ import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
 import io.github.soheilrezvani.marktplatz.core.model.Availability
 import io.github.soheilrezvani.marktplatz.core.ui.component.ErrorView
 import io.github.soheilrezvani.marktplatz.core.ui.component.LoadingView
+import io.github.soheilrezvani.marktplatz.core.ui.component.UserMessageEffect
 import io.github.soheilrezvani.marktplatz.core.ui.error.toUiText
+import io.github.soheilrezvani.marktplatz.core.ui.text.UiText
 import io.github.soheilrezvani.marktplatz.designsystem.core.component.FavoriteButton
 import io.github.soheilrezvani.marktplatz.designsystem.core.component.PriceText
 import io.github.soheilrezvani.marktplatz.designsystem.core.component.ProductImage
@@ -54,12 +59,20 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun ProductDetailScreen(
     state: ProductDetailUiState,
+    userMessage: UiText?,
     onAction: (ProductDetailAction) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    UserMessageEffect(
+        message = userMessage,
+        snackbarHostState = snackbarHostState,
+        onMessageShown = { onAction(ProductDetailAction.UserMessageShown) }
+    )
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {},
@@ -209,6 +222,7 @@ private fun ProductDetailSuccessPreview() {
                     isFavorite = true
                 )
             ),
+            userMessage = null,
             onAction = {},
             onBack = {}
         )
@@ -221,6 +235,7 @@ private fun ProductDetailErrorPreview() {
     MarktplatzTheme {
         ProductDetailScreen(
             state = ProductDetailUiState.Error(AppError.Network.toUiText()),
+            userMessage = null,
             onAction = {},
             onBack = {}
         )

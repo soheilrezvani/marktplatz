@@ -12,9 +12,11 @@ import org.koin.core.parameter.parametersOf
 internal fun ProductDetailRoute(productId: ProductId, onBack: () -> Unit) {
     val viewModel: ProductDetailViewModel = koinViewModel(parameters = { parametersOf(productId) })
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val userMessage by viewModel.userMessage.collectAsStateWithLifecycle()
 
     ProductDetailScreen(
         state = state,
+        userMessage = userMessage,
         onAction = viewModel::onAction,
         onBack = onBack
     )

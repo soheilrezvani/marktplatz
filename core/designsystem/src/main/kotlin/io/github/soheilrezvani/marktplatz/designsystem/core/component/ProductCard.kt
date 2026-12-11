@@ -3,6 +3,7 @@ package io.github.soheilrezvani.marktplatz.designsystem.core.component
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,12 +27,22 @@ fun ProductCard(
     onFavoriteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(onClick = onClick, modifier = modifier) {
+    Card(
+        onClick = onClick,
+        modifier = modifier.absolutePadding(
+            0.dp,
+            MaterialTheme.spacing.xs,
+            0.dp,
+            MaterialTheme.spacing.sm
+        )
+    ) {
         Box {
             ProductImage(
                 url = model.imageUrl,
                 contentDescription = null,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
             )
             FavoriteButton(
                 isFavorite = model.isFavorite,

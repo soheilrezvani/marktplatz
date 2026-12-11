@@ -4,4 +4,5 @@
     <string name="error_server">Something went wrong on our side (%1$d). Please try again.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
     <string name="action_retry">Try again</string>
+    <string name="favorite_update_failed">Couldn\'t update favorites. Please try again.</string>
 </resources>
