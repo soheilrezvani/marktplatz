@@ -1,3 +1,3 @@
 plugins {
-    alias(libs.plugins.markplatz.jvm.library)
+    alias(libs.plugins.marktplatz.jvm.library)
 }

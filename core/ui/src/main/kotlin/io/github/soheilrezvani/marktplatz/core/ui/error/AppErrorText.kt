@@ -1,7 +1,7 @@
 package io.github.soheilrezvani.marktplatz.core.ui.error
 
-import io.github.soheilrezvani.markplatz.core.ui.R
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
+import io.github.soheilrezvani.marktplatz.core.ui.R
 import io.github.soheilrezvani.marktplatz.core.ui.text.UiText
 
 fun AppError.toUiText(): UiText = when (this) {

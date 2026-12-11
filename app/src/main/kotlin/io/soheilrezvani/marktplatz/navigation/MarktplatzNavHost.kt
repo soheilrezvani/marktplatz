@@ -9,6 +9,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import io.github.soheilrezvani.marktplatz.core.feature.navigation.ProductListKey
 import io.github.soheilrezvani.marktplatz.core.feature.navigation.productListEntry
+import io.github.soheilrezvani.marktplatz.feature.productdetail.navigation.ProductDetailKey
+import io.github.soheilrezvani.marktplatz.feature.productdetail.navigation.productDetailEntry
 
 @Composable
 fun MarktplatzNavHost(modifier: Modifier = Modifier) {
@@ -22,7 +24,12 @@ fun MarktplatzNavHost(modifier: Modifier = Modifier) {
             rememberViewModelStoreNavEntryDecorator()
         ),
         entryProvider = entryProvider {
-            productListEntry(onProductClick = { })
+            productListEntry(
+                onProductClick = { id -> backStack.add(ProductDetailKey(productId = id.value)) }
+            )
+            productDetailEntry(
+                onBack = { backStack.removeLastOrNull() }
+            )
         },
         modifier = modifier
     )

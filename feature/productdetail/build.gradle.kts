@@ -1,7 +1,10 @@
 plugins {
-    alias(libs.plugins.markplatz.android.feature)
+    alias(libs.plugins.marktplatz.android.feature)
 }
 
 android {
-    namespace = "io.github.soheilrezvani.markplatz.feature.productdetail"
+    namespace = "io.github.soheilrezvani.marktplatz.feature.productdetail"
+}
+dependencies {
+    implementation(libs.kotlinx.collections.immutable)
 }

@@ -6,6 +6,7 @@ import io.github.soheilrezvani.marktplatz.BuildConfig
 import io.github.soheilrezvani.marktplatz.core.database.di.databaseModule
 import io.github.soheilrezvani.marktplatz.core.feature.di.productListModule
 import io.github.soheilrezvani.marktplatz.core.network.di.networkModule
+import io.github.soheilrezvani.marktplatz.feature.productdetail.di.productDetailModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -21,7 +22,8 @@ class MarktplatzApplication : Application() {
                 networkModule(enableLogging = BuildConfig.DEBUG),
                 databaseModule,
                 dataModule,
-                productListModule
+                productListModule,
+                productDetailModule
             )
         }
     }

@@ -1,8 +1,8 @@
 package io.github.soheilrezvani.marktplatz.core.ui.error
 
 import com.google.common.truth.Truth.assertThat
-import io.github.soheilrezvani.markplatz.core.ui.R
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
+import io.github.soheilrezvani.marktplatz.core.ui.R
 import io.github.soheilrezvani.marktplatz.core.ui.text.UiText
 import org.junit.Test
 

@@ -27,6 +27,9 @@ class FakeProductRepository : ProductRepository {
     var pagedProductsCalls = 0
         private set
 
+    var observeProductCalls = 0
+        private set
+
     fun setProduct(product: Product) {
         details.update { it + (product.id to Outcome.Success(product)) }
     }
@@ -49,7 +52,10 @@ class FakeProductRepository : ProductRepository {
         return pagerOf(pagedItems.filter { it.title.contains(query, ignoreCase = true) })
     }
 
-    override fun observeProduct(id: ProductId): Flow<Outcome<Product>> = details.map { it[id] }.filterNotNull()
+    override fun observeProduct(id: ProductId): Flow<Outcome<Product>> {
+        observeProductCalls++
+        return details.map { it[id] }.filterNotNull()
+    }
 
     private fun pagerOf(items: List<Product>): Flow<PagingData<Product>> = Pager(
         config = PagingConfig(pageSize = 20),

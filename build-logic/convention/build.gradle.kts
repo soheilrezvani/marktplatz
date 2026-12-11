@@ -4,7 +4,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "io.github.soheilrezvani.markplatz.buildlogic"
+group = "io.github.soheilrezvani.marktplatz.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -25,27 +25,27 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = libs.plugins.markplatz.android.application.get().pluginId
+            id = libs.plugins.marktplatz.android.application.get().pluginId
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = libs.plugins.markplatz.android.library.get().pluginId
+            id = libs.plugins.marktplatz.android.library.get().pluginId
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = libs.plugins.markplatz.android.compose.get().pluginId
+            id = libs.plugins.marktplatz.android.compose.get().pluginId
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("androidFeature") {
-            id = libs.plugins.markplatz.android.feature.get().pluginId
+            id = libs.plugins.marktplatz.android.feature.get().pluginId
             implementationClass = "AndroidFeatureConventionPlugin"
         }
         register("jvmLibrary") {
-            id = libs.plugins.markplatz.jvm.library.get().pluginId
+            id = libs.plugins.marktplatz.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("koin") {
-            id = libs.plugins.markplatz.koin.get().pluginId
+            id = libs.plugins.marktplatz.koin.get().pluginId
             implementationClass = "KoinConventionPlugin"
         }
     }

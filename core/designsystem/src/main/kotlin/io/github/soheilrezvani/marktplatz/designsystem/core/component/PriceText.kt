@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import io.github.soheilrezvani.markplatz.core.designsystem.R
+import io.github.soheilrezvani.marktplatz.core.designsystem.R
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.MarktplatzTheme
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.spacing
 

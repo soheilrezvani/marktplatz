@@ -1,10 +1,10 @@
 plugins {
-    alias(libs.plugins.markplatz.android.library)
-    alias(libs.plugins.markplatz.koin)
+    alias(libs.plugins.marktplatz.android.library)
+    alias(libs.plugins.marktplatz.koin)
 }
 
 android {
-    namespace = "io.github.soheilrezvani.markplatz.core.data"
+    namespace = "io.github.soheilrezvani.marktplatz.core.data"
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 

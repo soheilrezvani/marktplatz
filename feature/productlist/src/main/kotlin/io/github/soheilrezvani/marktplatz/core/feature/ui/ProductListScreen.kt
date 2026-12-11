@@ -35,10 +35,9 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
-import io.github.soheilrezvani.markplatz.core.ui.R as UiR
-import io.github.soheilrezvani.markplatz.feature.productlist.R
 import io.github.soheilrezvani.marktplatz.core.domain.error.asAppError
 import io.github.soheilrezvani.marktplatz.core.model.ProductId
+import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 import io.github.soheilrezvani.marktplatz.core.ui.component.EmptyView
 import io.github.soheilrezvani.marktplatz.core.ui.component.ErrorView
 import io.github.soheilrezvani.marktplatz.core.ui.component.LoadingView
@@ -49,6 +48,7 @@ import io.github.soheilrezvani.marktplatz.designsystem.core.component.ProductCar
 import io.github.soheilrezvani.marktplatz.designsystem.core.component.ProductCardModel
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.MarktplatzTheme
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.spacing
+import io.github.soheilrezvani.marktplatz.feature.productlist.R
 import kotlinx.coroutines.flow.flowOf
 
 @OptIn(ExperimentalMaterial3Api::class)

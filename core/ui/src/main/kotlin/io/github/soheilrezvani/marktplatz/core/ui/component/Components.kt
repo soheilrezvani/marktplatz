@@ -17,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import io.github.soheilrezvani.markplatz.core.ui.R
+import io.github.soheilrezvani.marktplatz.core.ui.R
 import io.github.soheilrezvani.marktplatz.core.ui.text.UiText
 import io.github.soheilrezvani.marktplatz.core.ui.text.asString
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.spacing
