@@ -19,12 +19,19 @@ class MarktplatzApplication : Application() {
             androidLogger(if (BuildConfig.DEBUG) Level.INFO else Level.NONE)
             androidContext(this@MarktplatzApplication)
             modules(
-                networkModule(enableLogging = BuildConfig.DEBUG),
+                networkModule(
+                    enableLogging = BuildConfig.DEBUG,
+                    favoritesFailureRate = if (BuildConfig.DEBUG) DEBUG_FAVORITES_FAILURE_RATE else 0.0
+                ),
                 databaseModule,
                 dataModule,
                 productListModule,
                 productDetailModule
             )
         }
+    }
+
+    private companion object {
+        const val DEBUG_FAVORITES_FAILURE_RATE = 0.2 // // 1 in 5 toggles fails in debug builds, to show the rollback
     }
 }

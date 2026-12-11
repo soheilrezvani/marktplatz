@@ -2,6 +2,7 @@ package io.github.soheilrezvani.marktplatz.core.feature.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +42,7 @@ import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 import io.github.soheilrezvani.marktplatz.core.ui.component.EmptyView
 import io.github.soheilrezvani.marktplatz.core.ui.component.ErrorView
 import io.github.soheilrezvani.marktplatz.core.ui.component.LoadingView
+import io.github.soheilrezvani.marktplatz.core.ui.component.UserMessageEffect
 import io.github.soheilrezvani.marktplatz.core.ui.error.toUiText
 import io.github.soheilrezvani.marktplatz.core.ui.text.UiText
 import io.github.soheilrezvani.marktplatz.core.ui.text.asString
@@ -54,6 +56,7 @@ import kotlinx.coroutines.flow.flowOf
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ProductListScreen(
+    state: ProductListUiState,
     items: LazyPagingItems<ProductItemUi>,
     onProductClick: (ProductId) -> Unit,
     onAction: (ProductListAction) -> Unit,
@@ -69,9 +72,27 @@ internal fun ProductListScreen(
         }
     }
 
+    UserMessageEffect(
+        message = state.userMessage,
+        snackbarHostState = snackbarHostState,
+        onMessageShown = { onAction(ProductListAction.UserMessageShown) }
+    )
+
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.product_list_title)) }) },
+        topBar = {
+            Column {
+                TopAppBar(title = { Text(stringResource(R.string.product_list_title)) })
+                SearchField(
+                    query = state.query,
+                    onQueryChange = { onAction(ProductListAction.QueryChanged(it)) },
+                    modifier = Modifier.padding(
+                        horizontal = MaterialTheme.spacing.lg,
+                        vertical = MaterialTheme.spacing.sm
+                    )
+                )
+            }
+        },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
         val contentModifier = Modifier
@@ -169,7 +190,7 @@ fun AppendFooter(state: LoadState, onRetry: () -> Unit) {
 private fun ProductListScreenPreview() {
     val items = flowOf(PagingData.from(previewItems)).collectAsLazyPagingItems()
     MarktplatzTheme {
-        ProductListScreen(items = items, onProductClick = {}, onAction = {})
+        ProductListScreen(state = ProductListUiState(), items = items, onProductClick = {}, onAction = {})
     }
 }
 

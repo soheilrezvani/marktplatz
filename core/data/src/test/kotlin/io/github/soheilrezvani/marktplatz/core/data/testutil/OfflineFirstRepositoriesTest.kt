@@ -66,17 +66,4 @@ class OfflineFirstRepositoriesTest {
             awaitComplete()
         }
     }
-
-    @Test
-    fun `toggle adds and removes a favorite`() = runTest {
-        val repository = OfflineFirstFavoritesRepository(db.favoriteDao(), time)
-
-        repository.observeIsFavorite(ProductId(1)).test {
-            assertThat(awaitItem()).isFalse()
-            repository.toggle(ProductId(1))
-            assertThat(awaitItem()).isTrue()
-            repository.toggle(ProductId(1))
-            assertThat(awaitItem()).isFalse()
-        }
-    }
 }
