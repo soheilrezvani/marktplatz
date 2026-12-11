@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.markplatz.android.compose)
-    alias(libs.plugins.markplatz.koin)
+    alias(libs.plugins.marktplatz.android.compose)
+    alias(libs.plugins.marktplatz.koin)
 }
 
 android {

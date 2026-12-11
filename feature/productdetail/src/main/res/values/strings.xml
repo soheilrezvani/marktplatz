@@ -1,0 +1,7 @@
+<resources>
+    <string name="navigate_back">Back</string>
+    <string name="availability_in_stock">In stock</string>
+    <string name="availability_low_stock">Only a few left</string>
+    <string name="availability_out_of_stock">Out of stock</string>
+    <string name="image_position">Image %1$d of %2$d</string>
+</resources>

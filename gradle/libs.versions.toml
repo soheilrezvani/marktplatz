@@ -186,9 +186,9 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 
 # --- Your convention plugins (defined in build-logic on day 1, no version) ---
-markplatz-android-application = { id = "markplatz.android.application" }
-markplatz-android-library = { id = "markplatz.android.library" }
-markplatz-android-compose = { id = "markplatz.android.compose" }
-markplatz-android-feature = { id = "markplatz.android.feature" }
-markplatz-jvm-library = { id = "markplatz.jvm.library" }
-markplatz-koin = { id = "markplatz.koin" }
+marktplatz-android-application = { id = "marktplatz.android.application" }
+marktplatz-android-library = { id = "marktplatz.android.library" }
+marktplatz-android-compose = { id = "marktplatz.android.compose" }
+marktplatz-android-feature = { id = "marktplatz.android.feature" }
+marktplatz-jvm-library = { id = "marktplatz.jvm.library" }
+marktplatz-koin = { id = "marktplatz.koin" }

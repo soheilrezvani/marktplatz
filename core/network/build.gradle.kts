@@ -1,11 +1,11 @@
 plugins {
-    alias(libs.plugins.markplatz.android.library)
-    alias(libs.plugins.markplatz.koin)
+    alias(libs.plugins.marktplatz.android.library)
+    alias(libs.plugins.marktplatz.koin)
     alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "io.github.soheilrezvani.markplatz.core.network"
+    namespace = "io.github.soheilrezvani.marktplatz.core.network"
 }
 dependencies {
     api(libs.ktor.client.core)

@@ -9,7 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import io.github.soheilrezvani.markplatz.core.designsystem.R
+import io.github.soheilrezvani.marktplatz.core.designsystem.R
 
 @Composable
 fun FavoriteButton(isFavorite: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {

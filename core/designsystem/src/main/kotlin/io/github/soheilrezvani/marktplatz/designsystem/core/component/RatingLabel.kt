@@ -13,7 +13,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import io.github.soheilrezvani.markplatz.core.designsystem.R
+import io.github.soheilrezvani.marktplatz.core.designsystem.R
 import java.nio.file.WatchEvent
 
 @Composable

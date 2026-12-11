@@ -1,4 +1,4 @@
-plugins { alias(libs.plugins.markplatz.jvm.library) }
+plugins { alias(libs.plugins.marktplatz.jvm.library) }
 dependencies {
     api(projects.core.domain)
     api(libs.junit)

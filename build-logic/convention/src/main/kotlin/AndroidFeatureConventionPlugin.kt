@@ -5,9 +5,9 @@ import org.gradle.kotlin.dsl.dependencies
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            pluginManager.apply("markplatz.android.library")
-            pluginManager.apply("markplatz.android.compose")
-            pluginManager.apply("markplatz.koin")
+            pluginManager.apply("marktplatz.android.library")
+            pluginManager.apply("marktplatz.android.compose")
+            pluginManager.apply("marktplatz.koin")
             pluginManager.apply("org.jetbrains.kotlin.plugin.serialization") // @Serializable NavKeys
 
             dependencies {

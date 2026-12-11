@@ -1,10 +1,10 @@
 plugins {
-    alias(libs.plugins.markplatz.android.library)
-    alias(libs.plugins.markplatz.android.compose)
+    alias(libs.plugins.marktplatz.android.library)
+    alias(libs.plugins.marktplatz.android.compose)
 }
 
 android {
-    namespace = "io.github.soheilrezvani.markplatz.core.ui"
+    namespace = "io.github.soheilrezvani.marktplatz.core.ui"
 }
 dependencies {
     api(projects.core.domain)
