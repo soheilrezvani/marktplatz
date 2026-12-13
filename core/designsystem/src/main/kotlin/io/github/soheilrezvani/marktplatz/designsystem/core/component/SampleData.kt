@@ -6,5 +6,5 @@ internal val sampleProductCardModel = ProductCardModel(
     price = "$89.99",
     originalPrice = "$119.99",
     rating = 4.6f,
-    isFavorite = true,
+    isFavorite = true
 )

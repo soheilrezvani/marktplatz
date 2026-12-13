@@ -10,7 +10,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import io.github.soheilrezvani.marktplatz.core.designsystem.R as DsR
 import io.github.soheilrezvani.marktplatz.core.domain.error.AppError
+import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 import io.github.soheilrezvani.marktplatz.core.ui.error.toUiText
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.MarktplatzTheme
 import io.github.soheilrezvani.marktplatz.feature.productdetail.ui.ProductDetailAction
@@ -21,8 +23,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import io.github.soheilrezvani.marktplatz.core.designsystem.R as DsR
-import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 class ProductDetailScreenTest {
@@ -40,7 +40,7 @@ class ProductDetailScreenTest {
                     state = state,
                     userMessage = null,
                     onAction = { actions += it },
-                    onBack = onBack,
+                    onBack = onBack
                 )
             }
         }
@@ -54,7 +54,7 @@ class ProductDetailScreenTest {
     }
 
     @Test
-    fun `error state shows the message and retries on click`(){
+    fun `error state shows the message and retries on click`() {
         setScreen(ProductDetailUiState.Error(AppError.Network.toUiText()))
 
         composeRule.onNodeWithText(context.getString(UiR.string.error_network)).assertIsDisplayed()
@@ -64,7 +64,7 @@ class ProductDetailScreenTest {
     }
 
     @Test
-    fun `success state shows the product and toggles the favorite`(){
+    fun `success state shows the product and toggles the favorite`() {
         setScreen(ProductDetailUiState.Success(sampleProductDetailUi.copy(isFavorite = false)))
 
         composeRule.onNodeWithText(sampleProductDetailUi.title).assertIsDisplayed()
@@ -74,7 +74,7 @@ class ProductDetailScreenTest {
     }
 
     @Test
-    fun `discounted price is announced with the original price`(){
+    fun `discounted price is announced with the original price`() {
         setScreen(ProductDetailUiState.Success(sampleProductDetailUi))
 
         val expected = context.getString(DsR.string.price_discounted_content_description, "$89.99", "$119.99")
@@ -82,9 +82,9 @@ class ProductDetailScreenTest {
     }
 
     @Test
-    fun `back arrow calls onBack`(){
+    fun `back arrow calls onBack`() {
         var backClicked = false
-        setScreen(ProductDetailUiState.Loading, onBack = { backClicked = true})
+        setScreen(ProductDetailUiState.Loading, onBack = { backClicked = true })
 
         composeRule.onNodeWithContentDescription(context.getString(R.string.navigate_back)).performClick()
 

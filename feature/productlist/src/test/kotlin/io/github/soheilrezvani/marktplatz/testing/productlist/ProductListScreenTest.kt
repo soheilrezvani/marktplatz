@@ -23,9 +23,9 @@ import io.github.soheilrezvani.marktplatz.core.feature.ui.ProductListScreen
 import io.github.soheilrezvani.marktplatz.core.feature.ui.ProductListUiState
 import io.github.soheilrezvani.marktplatz.core.feature.ui.sampleProductItems
 import io.github.soheilrezvani.marktplatz.core.model.ProductId
+import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 import io.github.soheilrezvani.marktplatz.designsystem.core.theme.MarktplatzTheme
 import io.github.soheilrezvani.marktplatz.feature.productlist.R
-import io.github.soheilrezvani.marktplatz.core.ui.R as UiR
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Rule
 import org.junit.Test
@@ -44,11 +44,10 @@ class ProductListScreenTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val actions = mutableListOf<ProductListAction>()
 
-
     private fun setScreen(
         pagingData: PagingData<ProductItemUi>,
         state: ProductListUiState = ProductListUiState(),
-        onProductClick: (ProductId) -> Unit = {},
+        onProductClick: (ProductId) -> Unit = {}
     ) {
         composeRule.setContent {
             val items = flowOf(pagingData).collectAsLazyPagingItems()
@@ -57,16 +56,16 @@ class ProductListScreenTest {
                     state = state,
                     items = items,
                     onProductClick = onProductClick,
-                    onAction = { actions += it },
+                    onAction = { actions += it }
                 )
             }
         }
     }
 
     @Test
-    fun `tapping a product opens it`(){
+    fun `tapping a product opens it`() {
         var clicked: ProductId? = null
-        setScreen(PagingData.from(sampleProductItems), onProductClick = { clicked = it})
+        setScreen(PagingData.from(sampleProductItems), onProductClick = { clicked = it })
 
         composeRule.onNodeWithText(sampleProductItems.first().card.title).performClick()
 
@@ -74,7 +73,7 @@ class ProductListScreenTest {
     }
 
     @Test
-    fun `typing in the search field sends query`(){
+    fun `typing in the search field sends query`() {
         setScreen(PagingData.from(sampleProductItems))
 
         composeRule.onNode(hasSetTextAction()).performTextInput("pho")
@@ -83,16 +82,15 @@ class ProductListScreenTest {
     }
 
     @Test
-    fun `search without result show a specific message`(){
+    fun `search without result show a specific message`() {
         ShadowLog.stream = System.out
         setScreen(PagingData.empty(endOfListLoadStates), state = ProductListUiState(query = "xyz"))
 
         composeRule.onNodeWithText(context.getString(R.string.search_no_results, "xyz")).assertIsDisplayed()
-
     }
 
     @Test
-    fun `failed first load shows the error message`(){
+    fun `failed first load shows the error message`() {
         setScreen(PagingData.empty(failedRefreshLoadStates))
 
         composeRule.onNodeWithText(context.getString(UiR.string.error_network)).assertIsDisplayed()
@@ -102,11 +100,11 @@ class ProductListScreenTest {
 internal val endOfListLoadStates = LoadStates(
     refresh = LoadState.NotLoading(endOfPaginationReached = false),
     prepend = LoadState.NotLoading(endOfPaginationReached = true),
-    append = LoadState.NotLoading(endOfPaginationReached = true),
+    append = LoadState.NotLoading(endOfPaginationReached = true)
 )
 
 internal val failedRefreshLoadStates = LoadStates(
     refresh = LoadState.Error(AppException(AppError.Network)),
     prepend = LoadState.NotLoading(endOfPaginationReached = false),
-    append = LoadState.NotLoading(endOfPaginationReached = false),
+    append = LoadState.NotLoading(endOfPaginationReached = false)
 )

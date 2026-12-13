@@ -13,7 +13,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = "w411dp-h891dp-xxhdpi")// fixes size similar to Pixel
+@Config(qualifiers = "w411dp-h891dp-xxhdpi") // fixes size similar to Pixel
 class ProductDetailScreenshotTest {
 
     @Test
@@ -25,8 +25,8 @@ class ProductDetailScreenshotTest {
     @Test
     fun `detail loading`() = captureState("detail_loading", ProductDetailUiState.Loading)
 
-    private fun captureState(name: String, state: ProductDetailUiState){
-        captureThemed(name){
+    private fun captureState(name: String, state: ProductDetailUiState) {
+        captureThemed(name) {
             ProductDetailScreen(state = state, userMessage = null, onAction = {}, onBack = {})
         }
     }

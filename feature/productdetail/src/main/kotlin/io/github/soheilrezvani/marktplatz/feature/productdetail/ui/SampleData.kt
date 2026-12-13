@@ -12,5 +12,5 @@ internal val sampleProductDetailUi = ProductDetailUi(
     rating = 4.6f,
     availability = Availability.LOW_STOCK,
     imageUrls = persistentListOf("", ""),
-    isFavorite = true,
+    isFavorite = true
 )

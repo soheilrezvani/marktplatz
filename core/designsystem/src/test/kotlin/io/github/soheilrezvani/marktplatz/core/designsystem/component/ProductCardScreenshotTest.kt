@@ -11,14 +11,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ProductCardScreenshotTest {
 
     @Test
-    fun `product card with discount and favorite`(){
-        captureThemed("product_card_discount"){
+    fun `product card with discount and favorite`() {
+        captureThemed("product_card_discount") {
             ProductCard(
                 model = sampleProductCardModel,
                 onClick = {},
@@ -29,8 +28,8 @@ class ProductCardScreenshotTest {
     }
 
     @Test
-    fun `product card without discount, not favorite`(){
-        captureThemed("product_radc_regular"){
+    fun `product card without discount, not favorite`() {
+        captureThemed("product_radc_regular") {
             ProductCard(
                 model = sampleProductCardModel.copy(originalPrice = null, isFavorite = false),
                 onClick = {},
