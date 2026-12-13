@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.marktplatz.android.library)
     alias(libs.plugins.marktplatz.android.compose)
+    alias(libs.plugins.markplatz.android.roborazzi)
 }
 
 android {

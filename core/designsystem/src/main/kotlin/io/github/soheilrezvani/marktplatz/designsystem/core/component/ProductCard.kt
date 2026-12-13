@@ -29,12 +29,7 @@ fun ProductCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.absolutePadding(
-            0.dp,
-            MaterialTheme.spacing.xs,
-            0.dp,
-            MaterialTheme.spacing.sm
-        )
+        modifier = modifier
     ) {
         Box {
             ProductImage(

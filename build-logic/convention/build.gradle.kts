@@ -48,5 +48,9 @@ gradlePlugin {
             id = libs.plugins.marktplatz.koin.get().pluginId
             implementationClass = "KoinConventionPlugin"
         }
+        register("androidRoborazzi") {
+            id = libs.plugins.markplatz.android.roborazzi.get().pluginId
+            implementationClass = "AndroidRoborazziConventionPlugin"
+        }
     }
 }

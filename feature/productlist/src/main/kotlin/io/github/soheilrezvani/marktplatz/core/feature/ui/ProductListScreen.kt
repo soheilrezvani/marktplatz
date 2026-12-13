@@ -112,7 +112,7 @@ internal fun ProductListScreen(
                 )
 
             isEmpty && refreshState is LoadState.NotLoading && items.loadState.append.endOfPaginationReached ->
-                EmptyView(UiText.Resource(R.string.product_list_empty), contentModifier)
+                EmptyView(message = emptyMessage(state.query), modifier = contentModifier)
 
             else ->
                 PullToRefreshBox(
@@ -123,6 +123,14 @@ internal fun ProductListScreen(
                     ProductGrid(items = items, onProductClick = onProductClick, onAction = onAction)
                 }
         }
+    }
+}
+private fun emptyMessage(query: String): UiText {
+    val trimmed = query.trim()
+    return if (trimmed.isEmpty()) {
+        UiText.Resource(R.string.product_list_empty)
+    } else {
+        UiText.Resource(R.string.search_no_results, listOf(trimmed))
     }
 }
 
@@ -136,6 +144,7 @@ fun ProductGrid(
         columns = GridCells.Adaptive(minSize = 160.dp),
         contentPadding = PaddingValues(MaterialTheme.spacing.lg),
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.md),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.md),
         modifier = Modifier.fillMaxSize()
     ) {
         items(
