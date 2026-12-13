@@ -5,7 +5,6 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.marktplatz.core.data"
-    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 dependencies {

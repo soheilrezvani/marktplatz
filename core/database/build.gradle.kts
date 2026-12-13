@@ -7,7 +7,6 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.marktplatz.core.database"
-    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 room3 {

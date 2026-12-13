@@ -20,6 +20,9 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     sourceCompatibility = JAVA_VERSION
                     targetCompatibility = JAVA_VERSION
                 }
+                testOptions {
+                    unitTests.isIncludeAndroidResources = true
+                }
             }
             configureKotlinJvmTarget()
             configureDetekt()

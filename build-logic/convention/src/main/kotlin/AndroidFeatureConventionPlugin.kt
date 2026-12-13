@@ -8,6 +8,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             pluginManager.apply("marktplatz.android.library")
             pluginManager.apply("marktplatz.android.compose")
             pluginManager.apply("marktplatz.koin")
+            pluginManager.apply("markplatz.android.roborazzi")
             pluginManager.apply("org.jetbrains.kotlin.plugin.serialization") // @Serializable NavKeys
 
             dependencies {

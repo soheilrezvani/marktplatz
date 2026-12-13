@@ -16,7 +16,7 @@ jobs:
   check:
     name: Format, analyze, test & build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -43,8 +43,16 @@ jobs:
       - name: Android lint
         run: ./gradlew lintDebug
 
-      - name: Unit tests + coverage (Kover)
-        run: ./gradlew koverXmlReport
+      - name: Unit tests, screenshot verification + coverage (Roborazzi, Kover)
+        run: ./gradlew verifyRoborazziDebug koverXmlReport
+
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diffs
+          path: '**/build/outputs/roborazzi/'
+          retention-days: 7
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
