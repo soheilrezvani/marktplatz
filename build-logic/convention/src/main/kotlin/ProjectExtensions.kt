@@ -27,3 +27,29 @@ internal fun Project.configureKotlinJvmTarget() {
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
     }
 }
+
+private const val COMPOSE_COMPILER = "plugin:androidx.compose.compiler.plugins.kotlin"
+
+internal fun Project.configureComposeCompiler() {
+    val stabilityConfig = rootProject.layout.projectDirectory
+        .file("compose_compiler_config.conf").asFile.absolutePath
+
+    val reportsEnabled = providers.gradleProperty("markplatz.composeReports").orNull.toBoolean()
+    val reportsDir = layout.buildDirectory.dir("compose-reports").get().asFile.absolutePath
+    val metricsDir = layout.buildDirectory.dir("compose-metrics").get().asFile.absolutePath
+
+    tasks.withType<KotlinJvmCompile>().configureEach {
+        compilerOptions.freeCompilerArgs.addAll(
+            "-P",
+            "$COMPOSE_COMPILER:stabilityConfigurationPath=$stabilityConfig"
+        )
+        if (reportsEnabled) {
+            compilerOptions.freeCompilerArgs.addAll(
+                "-P",
+                "$COMPOSE_COMPILER:reportsDestination=$reportsDir",
+                "-P",
+                "$COMPOSE_COMPILER:metricsDestination=$metricsDir"
+            )
+        }
+    }
+}

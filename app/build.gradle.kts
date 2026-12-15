@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.marktplatz.android.compose)
     alias(libs.plugins.marktplatz.koin)
+    alias(libs.plugins.baselineprofile)
 }
 
 android {
@@ -24,6 +25,10 @@ android {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
     compileOptions {
@@ -37,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.profileinstaller)
     implementation(projects.core.designsystem)
     implementation(projects.core.data)
     implementation(projects.feature.productlist)
@@ -47,4 +53,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.navigation3)
+    "baselineProfile"(project(":baselineprofile"))
 }
