@@ -9,38 +9,42 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - uses: actions/setup-java@v4
+jobs:
+  check:
+    name: Format, analyze, test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
 
-      - name: Cache Robolectric Android jars
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Formatting (Spotless + ktlint)
+        run: ./gradlew spotlessCheck
 
-      - name: Static checks
-        run: ./gradlew spotlessCheck detekt
+      - name: Static analysis (detekt)
+        run: ./gradlew detekt
 
-      - name: Tests, screenshot verification and coverage
-        run: >
-          ./gradlew testDebugUnitTest
-          :core:model:test :core:domain:test :core:testing:test
-          koverXmlReport
-          -Proborazzi.test.verify=true
-
-      - name: Lint
+      - name: Android lint
         run: ./gradlew lintDebug
+
+      - name: Unit tests, screenshot verification + coverage (Roborazzi, Kover)
+        run: ./gradlew verifyRoborazziDebug koverXmlReport
 
       - name: Upload screenshot diffs
         if: failure()
@@ -48,3 +52,17 @@ jobs:
         with:
           name: screenshot-diffs
           path: '**/build/outputs/roborazzi/'
+          retention-days: 7
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            **/build/reports/
+            build/reports/kover/
+          retention-days: 7
