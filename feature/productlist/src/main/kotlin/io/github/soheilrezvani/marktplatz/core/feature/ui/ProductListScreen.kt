@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -145,7 +146,7 @@ fun ProductGrid(
         contentPadding = PaddingValues(MaterialTheme.spacing.lg),
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.md),
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().testTag("product_grid")
     ) {
         items(
             count = items.itemCount,

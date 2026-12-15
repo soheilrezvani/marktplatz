@@ -40,3 +40,4 @@ include(
     ":core:testing"
 )
 include(":feature:productlist", ":feature:productdetail")
+include(":baselineprofile")
