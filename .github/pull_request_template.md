@@ -1,18 +1,13 @@
-## What,Why
+## Summary
+<!-- What does this change and why? -->
 
-<!-- One or two sentences: what does this PR change? -->
+## Changes
+-
 
-## How
+## Testing
+- [ ] Unit / UI tests added or updated
+- [ ] Screenshots re-recorded and reviewed (if the UI changed)
+- [ ] Tested manually on a device
 
-<!-- Key implementation points a reviewer should know. Skip if obvious. -->
-
-## Screenshots / recordings
-
-<!-- For UI changes: before / after, light and dark. Delete this section otherwise. -->
-
-## Checklist
-
-- [ ] `./gradlew spotlessCheck detekt` passes
-- [ ] Tests added or updated for the changed behavior
-- [ ] No new dependencies, or the catalog entry is justified above
-- [ ] README / ADR updated if architecture or setup changed
+## Notes for reviewers
+<!-- Decisions, trade-offs, follow-ups. Link an ADR if this is a significant decision. -->
