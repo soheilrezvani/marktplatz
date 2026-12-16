@@ -1,8 +1,8 @@
 [versions]
 # --- Build ---
 agp = "9.5.3"
-kotlin = "2.4.0"
-ksp = "2.3.7"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 compileSdk = "37"
 minSdk = "24"
 targetSdk = "37"
@@ -20,9 +20,9 @@ sqlite = "2.6.2"
 androidxTestCore = "1.7.0"
 
 # --- Kotlin libraries ---
-coroutines = "1.10.2"
-serialization = "1.9.0"
-collectionsImmutable = "0.4.0"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+collectionsImmutable = "0.5.2"
 
 # --- Third party ---
 koinBom = "4.2.2"
@@ -42,7 +42,7 @@ roborazzi = "1.81.0"
 spotless = "8.10.4"
 ktlint = "1.8.0"
 detekt = "2.0.0-alpha.8"
-kover = "0.9.8"
+kover = "0.9.11"
 uiautomator = "2.4.1"
 benchmarkMacroJunit4 = "1.2.4"
 baselineprofile = "1.6.0-alpha03"
