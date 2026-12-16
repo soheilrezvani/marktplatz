@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.marktplatz"
-    compileSdk = 37
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
         applicationId = "io.github.soheilrezvani.marktplatz"
