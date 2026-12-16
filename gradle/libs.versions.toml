@@ -6,6 +6,7 @@ ksp = "2.3.7"
 compileSdk = "37"
 minSdk = "24"
 targetSdk = "37"
+compileSdkMinor = "1"
 
 # --- AndroidX ---
 androidxCore = "1.17.0"
@@ -193,7 +194,6 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 markplatz-android-roborazzi = { id = "markplatz.android.roborazzi" }
 
-# --- Your convention plugins (defined in build-logic on day 1, no version) ---
 marktplatz-android-application = { id = "marktplatz.android.application" }
 marktplatz-android-library = { id = "marktplatz.android.library" }
 marktplatz-android-compose = { id = "marktplatz.android.compose" }

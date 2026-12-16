@@ -11,7 +11,11 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<LibraryExtension> {
-                compileSdk = libs.versionInt("compileSdk")
+                compileSdk {
+                    version = release(libs.versionInt("compileSdk")) {
+                        minorApiLevel = libs.versionInt("compileSdkMinor")
+                    }
+                }
                 defaultConfig {
                     minSdk = libs.versionInt("minSdk")
                     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
