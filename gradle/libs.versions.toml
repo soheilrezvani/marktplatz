@@ -41,7 +41,7 @@ roborazzi = "1.81.0"
 # --- Code quality ---
 spotless = "8.10.4"
 ktlint = "1.8.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 kover = "0.9.8"
 uiautomator = "2.2.0"
 benchmarkMacroJunit4 = "1.2.4"
