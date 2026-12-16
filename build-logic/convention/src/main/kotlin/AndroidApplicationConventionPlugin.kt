@@ -10,7 +10,11 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<ApplicationExtension> {
-                compileSdk = libs.versionInt("compileSdk")
+                compileSdk {
+                    version = release(libs.versionInt("compileSdk")) {
+                        minorApiLevel = libs.versionInt("compileSdkMinor")
+                    }
+                }
                 defaultConfig {
                     minSdk = libs.versionInt("minSdk")
                     targetSdk = libs.versionInt("targetSdk")
