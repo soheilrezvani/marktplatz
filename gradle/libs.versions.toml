@@ -26,7 +26,7 @@ collectionsImmutable = "0.5.2"
 
 # --- Third party ---
 koinBom = "4.2.2"
-ktor = "3.6.2"
+ktor = "3.6.3"
 coil = "3.3.0"
 
 # --- Testing ---
