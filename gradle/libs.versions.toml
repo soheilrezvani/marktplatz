@@ -9,7 +9,7 @@ targetSdk = "37"
 compileSdkMinor = "1"
 
 # --- AndroidX ---
-androidxCore = "1.17.0"
+androidxCore = "1.20.0"
 androidxActivity = "1.11.0"
 androidxLifecycle = "2.10.0"
 composeBom = "2026.12.00"
@@ -45,7 +45,7 @@ detekt = "2.0.0-alpha.8"
 kover = "0.9.11"
 uiautomator = "2.4.1"
 benchmarkMacroJunit4 = "1.2.4"
-baselineprofile = "1.6.0-alpha03"
+baselineprofile = "1.6.0-alpha04"
 profileinstaller = "1.4.1"
 
 
